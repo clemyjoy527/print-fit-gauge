@@ -1,0 +1,14 @@
+name: Render CAD
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y openscad
+      - name: Render each part
+        run: |
+          openscad -o /tmp/socket.stl -D 'part="socket"' fit-gauge.scad
+          openscad -o /tmp/probe.stl -D 'part="probe"' fit-gauge.scad
